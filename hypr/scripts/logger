@@ -1,0 +1,3 @@
+#!/usr/bin/bash
+# appends the current timestamp to a log file in /tmp
+/usr/bin/date >> /tmp/udev.log

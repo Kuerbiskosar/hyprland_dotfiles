@@ -1,0 +1,29 @@
+# runs a command to enable and disable the microphone
+on_mute() {
+    echo 1 | tee /sys/class/leds/platform\:\:micmute/brightness
+}
+on_unmute() {
+    echo 0 | tee /sys/class/leds/platform\:\:micmute/brightness
+}
+set_state() {
+# logic to determine if on_mute or on_unmute should be run
+    source=$(pactl get-default-source)
+
+    mute_state=$(pactl get-source-mute "$source" | awk '{print $2}')
+    echo "mute_state is $mute_state"
+    if [ "$mute_state" = "yes" ]; then
+        echo muting
+        on_mute
+    else
+    	echo unmuting
+        on_unmute
+    fi
+
+}
+
+# correctly set the led state when the script starts
+set_state
+# then update the led every time the mute state changes
+pactl subscribe | grep --line-buffered "source" | while read -r event; do
+    set_state
+done

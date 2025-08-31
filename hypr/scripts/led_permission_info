@@ -1,0 +1,11 @@
+The led_permission script is supposed to give the users of the gropu leds access to the /sys directory without sudo permissions. This way, a script can be executed to change the keyboard led's from the hyprland config (without needing sudo permission)
+The scriptt comes from this stackexchange post: https://unix.stackexchange.com/questions/20125/how-can-i-change-the-permissions-in-sys-to-alter-the-state-of-a-led-light-using
+
+and should be symlinked like this
+ln -s /path/to/led_permission /etc/udev/rules.d/led_permission
+
+to add a user (in this case silas) to the not yet existing led:
+1. create the leds group
+sudo groupadd leds
+2. add the user to the group
+sudo usermod -a -G leds silas

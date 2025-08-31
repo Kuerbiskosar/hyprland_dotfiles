@@ -1,0 +1,39 @@
+#/!bin/bash
+
+window=$1
+name=$(hyprctl -j activewindow | jq -r '.initialClass')
+# check if debug flag is set
+for i in "$@"
+do
+case $i in
+    --debug | -d)
+    notify-send "$name"
+    ;;
+    --help | -h)
+echo Sends the given keycombination if the given window is active
+echo SYOPSYS
+echo local-keybinds {application-name} {"wtype input"} [--debug] [--help] [-d -h]
+echo
+echo application name: The name of the application where the keyboard action should be performed
+echo                   This argument is required
+echo wtype input help: The input passed to wtype in in quotes to perform the shortcut
+echo                   This argument is required for mor info see man wtype
+echo
+echo Flags:
+echo --debug / -d:     sends a desktop notification via notify-send containing the application-name argument for the active window
+echo --help / -h:	    prints this text
+echo
+echo intended use: This script was created to use touch gestures to activate keyboard shortcuts in other programs.
+echo Specifically: touch gestures captured with hyprgrass on Hyprland.
+echo In your hyprland.conf use something like
+echo hyprgrass-bind = , tap2, exec, local-keybinds zen-browser "-M ctrl -M alt -k c -m alt -m ctrl"
+echo to trigger the compact mode shortcut in the program zen-browser
+echo if you do not know the name of the application append the --debug flag
+echo example: local-keybinds --debug
+    ;;
+esac
+done
+
+if [ "$name" == "$window" ]; then
+    wtype $2
+fi

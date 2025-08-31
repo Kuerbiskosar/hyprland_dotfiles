@@ -1,0 +1,266 @@
+// -*- mode: jsonc -*-
+{
+    "reload_style_on_change": true,
+    // "layer": "top", // Waybar at top layer
+    // "position": "bottom", // Waybar position (top|bottom|left|right)
+    "height": 30, // Waybar height (to be removed for auto height)
+    // "width": 1280, // Waybar width
+    "spacing": 4, // Gaps between modules (4px)
+    // Choose the order of the modules
+    "modules-left": [
+        //"custom/media"
+	"hyprland/workspaces",
+	"custom/toggle-laptop-keyboard"
+    ],
+    /*"modules-center": [
+        "hyprland/window"
+    ],*/
+    "modules-right": [
+        "idle_inhibitor",
+        "pulseaudio",
+	"bluetooth",
+        "network",
+	"group/stats",
+        "power-profiles-daemon",
+        "backlight",
+        "sway/language",
+        "battery",
+        "clock",
+        "tray",
+        "custom/power"
+    ],
+    "group/stats": {
+    	"drawer": {
+    	    "transition-duration": 300,
+    	    "children-class": "stats-drawer",
+    	    "transition-left-to-right": false,
+    	},
+        "orientation": "horizontal",
+	"modules": [
+            "cpu",
+	    "memory",
+	    "temperature",
+	],
+    },
+    // Modules configuration
+    "hyprland/workspaces": {
+    //     "disable-scroll": true,
+    //     "all-outputs": true,
+    //     "warp-on-scroll": false,
+         /*"format": "{name}: {icon}",*/
+         "format": "{name} <span>{windows}</span>",
+    	 "format-icons": {
+    //   "1": "",
+    //         "2": "",
+    //         "3": "",
+    //         "4": "",
+    //         "5": "",
+    //         "urgent": "",
+             "active": "",
+             "default": "",
+         },
+	 "format-window-separator": " ",
+	 "window-rewrite-default": "󰘔 ",
+	 "window-rewrite": {
+            "class<kitty>": "",
+	    "class<zen-browser>": "",
+	    "class<com.github.flxzt.rnote>": "󱓧",
+	    "class<spotify>": "",
+	    "class<org.kde.gwenview>": "",
+	    "class<thunderbird>": "", /*TODO: check classname of thunderbird*/
+	    "class<Audacity>": "󰦚",
+	    "calculator": "", /*I don't even know which calculator app is out there*/
+	    "title<.*youtube.*>": "",
+	    "title<.*Chat.*>": "󰭹",
+	    "title<.*whatsapp.*>": "󰖣",
+	    "title<.*github.*>": "",
+	    "title<.*Kuerbiskosar.*>": "󰶵",
+	    "title<.*Stack.*>": "",
+	    "title<nvim.*>": "",
+	 },
+	 "workspace-taskbar": {
+            "enable": false,
+	    "update-active-window": true,
+	    "format": "{icon}",
+	 }
+     },
+    "keyboard-state": {
+        "numlock": false,
+        "capslock": true,
+        "format": "{name} {icon}",
+        "format-icons": {
+            "locked": "Caps ",
+            /*"unlocked": ""*/
+            "unlocked": "",
+        }
+    },
+    "sway/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+    "sway/scratchpad": {
+        "format": "{icon} {count}",
+        "show-empty": false,
+        "format-icons": ["", ""],
+        "tooltip": true,
+        "tooltip-format": "{app}: {title}"
+    }, 
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "󰾪", /*as in: you shouldn't go take some coffe, the screen will not automatically lock*/
+            "deactivated": "󰅶"
+        }
+    },
+    "tray": {
+        // "icon-size": 21,
+        "spacing": 10,
+        // "icons": {
+        //   "blueman": "bluetooth",
+        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+        // }
+    },
+    "clock": {
+        // "timezone": "America/New_York",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": false,
+	"on-click": "kitty btop",
+    },
+    "memory": {
+        "format": "{}% "
+    },
+    "temperature": {
+        // "thermal-zone": 2,
+        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 80,
+        // "format-critical": "{temperatureC}°C {icon}",
+        "format": "{temperatureC}°C {icon}",
+        "format-icons": ["", "", "", ""]
+    },
+    "backlight": {
+        // "device": "acpi_video1",
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""],
+	"tooltip-format": "brightness",
+    },
+    "battery": {
+        "states": {
+            // "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        //"format-charging": "{capacity}% ",
+        "format-charging": "{capacity}% {icon} 󱐋",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon} health: {health}",
+        // "format-good": "", // An empty format will hide the module
+        // "format-full": "",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "power-profiles-daemon": {
+      "format": "{icon}",
+      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+      "tooltip": true,
+      "format-icons": {
+        "default": "",
+        "performance": "",
+        "balanced": "",
+        "power-saver": ""
+      }
+    },
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        /*"format-wifi": "{essid} ({signalStrength}%) ",
+        "format-ethernet": "{ipaddr}/{cidr} ",
+        "tooltip-format": "{ifname} via {gwaddr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}" */
+	"format": "unknown state",
+	"format-wifi": "{icon}",
+	"format-ethernet": "{signalStrength}% {icon}",
+	"format-disconnected": "{icon}",
+	"format-disabled": "{icon}",
+	"format-linked": "{icon}", /*Is used briefly when connecting (connected without internet?)*/
+
+	"tooltip-format": "󱎔󱍊
+{ifname} via {gwaddr}", /*neither wifi nor ethernet...*/
+	"tooltip-format-wifi": "signal 󰿗 {signalStrength}%,
+w-lan: {essid}
+{frequency} GHz",
+
+	"format-icons": {
+	    "ethernet": "󱎔",
+	    "disconnected": "󰤮",
+	    "disabled": "",
+	    "linked": "󰤬",
+	    "default":["󰤫","󰤯","󰤟","󰤢","󰤥","󰤨","󰖩"],
+	},
+	/*"on-click": "",TODO: find some gui to connect to network*/
+    },
+    "bluetooth": {
+	"format": " {status}",
+	"format-connected": " {device_alias}",
+	"format-connected-battery": " {device_alias} {device_battery_percentage}%",
+	// "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
+	"tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+	"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+	"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+	"tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+        "on-click": "pkill overskride || overskride", /*toggle*/
+    },
+    "pulseaudio": {
+        // "scroll-step": 1, // %, can be a float
+        "format": "{volume}% {icon} {format_source}",
+        "format-bluetooth": "{volume}% {icon} {format_source}",
+        "format-bluetooth-muted": " {icon} {format_source}",
+        "format-muted": "{format_source}",
+        "format-source": "{volume}% ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pkill pavucontrol || pavucontrol" // toggle
+    },
+    "custom/media": {
+        "format": "{icon} {text}",
+        "return-type": "json",
+        "max-length": 40,
+        "format-icons": {
+            "spotify": "",
+            "default": "🎜"
+        },
+        "escape": true,
+        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
+        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+    },
+    "custom/power": {
+        "format" : "⏻ ",
+		"tooltip": false,
+		"menu": "on-click",
+		"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+		"menu-actions": {
+			"shutdown": "shutdown",
+			"reboot": "reboot",
+			"suspend": "systemctl suspend",
+			"hibernate": "systemctl hibernate"
+		}
+    },
+
+    "custom/toggle-laptop-keyboard": {
+       "format": "<span></span> ",
+       "on-click-release": "$HOME/.config/hypr/scripts/keyboard-activation toggle",
+       "tooltip-format": "Toggle Laptop Keyboard"
+    }
+}

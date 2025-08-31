@@ -1,0 +1,38 @@
+#!/bin/bash
+
+# enables or disables the laptop keyboard and touchpad
+
+behaviour=$1 # can be enable or disable
+laptop_state_file=$HOME/.config/hypr/scripts/keyboard_disabled_info
+
+ # if enabling
+if [ "$behaviour" = "toggle" ]; then
+	if [ $(cat $laptop_state_file) = "true" ]; then
+	    behaviour="disable"
+        elif [ $(cat $laptop_state_file) = "false" ]; then
+	    behaviour="enable"
+        else
+	    echo "failed to toggle, because laptop_mode_enabled environment variable is neither true or false. it is: $(cat $laptop_state_file)"
+	    exit
+        fi
+fi
+
+if [ "$behaviour" = "enable" ]; then
+# enables keyboard and touchpad through a variable in the hyprland config
+    hyprctl -r keyword '$laptop_mode' "true" 
+    # disable onscreen keyboard
+    pkill wvkbd-mobintl
+    notify-send -u normal "Enabling keyboard"
+    printf "true" > "$laptop_state_file"
+    #export laptop_mode_enabled=true
+elif [ "$behaviour" = "disable" ]; then
+    hyprctl -r keyword '$laptop_mode' "false"
+    # enable onscreen keyboard
+    wvkbd-mobintl &
+    pkill -SIGUSR1 wvkbd-mobintl # hide the keyboard
+    notify-send -u normal "Disabling keyboard"
+    #export laptop_mode_enabled=false
+    printf "false" > "$laptop_state_file"
+else
+    echo "$behaviour is a unknown command"
+fi

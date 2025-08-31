@@ -1,0 +1,6 @@
+// Toggle Laptop Keyboard
+"custom/toggle-laptop-keyboard": {
+   "format": "",
+   "on-click": "~/.config/hypr/scripts/keyboard-activation toggle",
+   "tooltip-format": "Toggle Laptop Keyboard"
+ },

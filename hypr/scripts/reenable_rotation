@@ -1,0 +1,22 @@
+#!/bin/bash
+# reenables the amd_sfh module (to reenable the rotation sensor
+rmmod amd_sfh -s && modprobe amd_sfh # re enable
+
+# start the program, which rotates the screen (crashes when the sensor gets disabled)
+iio-hyprland eDP-1
+
+# use This service to start this script
+# located in /etc/systemd/system/reload-amd_sfh-after-resume.service
+# sadly, the path to the script must be absolute (no $HOME allowed, but probably because it runs as sudo and that var is probably bound to the user
+
+# [Unit]
+# Description=Reload the amd_sfh module after suspend to make the accelerometer work again
+# After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+# 
+# 
+# [Service]
+# ExecStart=/home/silas/.config/hypr/scripts/reenable_rotation
+# 
+# [Install]
+# WantedBy=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+# 
